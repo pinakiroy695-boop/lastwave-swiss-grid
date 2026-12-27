@@ -1259,8 +1259,8 @@ const onSongSpectrum = (frame) => {
   beatBaseline += (energy - beatBaseline) * 0.02;
   const rise = energy - beatPrevEnergy;
   const overBaseline = energy - beatBaseline;
-  const line = Math.max(0.016, beatBaseline * 0.06);
-  const isBeat = energy > 0.08 && rise > 0.003 && overBaseline > line && now - beatLastAt > 180;
+  const line = Math.max(0.011, beatBaseline * 0.045);
+  const isBeat = energy > 0.055 && rise > 0.002 && overBaseline > line && now - beatLastAt > 180;
 
   if (isBeat) {
     const interval = beatLastAt > 0 ? now - beatLastAt : 0;
@@ -1271,7 +1271,7 @@ const onSongSpectrum = (frame) => {
       const median = sorted[Math.floor(sorted.length / 2)];
       beatPeriodMs = beatPeriodMs > 0 ? mix(beatPeriodMs, median, 0.4) : median;
     }
-    const strength = clamp01((overBaseline - line) / 0.16 + 0.42);
+    const strength = clamp01((overBaseline - line) / 0.15 + 0.46);
     beatLastAt = now;
     lastMoveAt = now;
     triggerBeatPulse(strength, now);
